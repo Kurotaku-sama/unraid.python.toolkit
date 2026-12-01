@@ -1,4 +1,4 @@
-# ![Plugin Icon](images/icon.png) Python Toolkit Plugin for Unraid
+# <img src="images/icon.png" alt="Plugin Icon" height="48"> Python Toolkit Plugin for Unraid
 
 **If you like my work feel free to support me on:**<br>
 [![PayPal](https://img.shields.io/badge/PayPal-8A2BE2?style=for-the-badge&logo=paypal&labelColor=9370DB)](https://paypal.me/kurotaku1337)
