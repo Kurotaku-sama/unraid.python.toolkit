@@ -3,7 +3,7 @@
 <!ENTITY name      "python.toolkit">
 <!ENTITY author    "Kurotaku">
 <!ENTITY version   "2026.12.01">
-<!ENTITY md5       "">
+<!ENTITY md5       "09d92ef4b8c546a2ea6e3e8ce6ac17c5">
 <!ENTITY plugdir   "/usr/local/emhttp/plugins/&name;">
 <!ENTITY github    "Kurotaku-sama/unraid.python.toolkit">
 <!ENTITY pluginURL "https://raw.githubusercontent.com/&github;/main/&name;.plg">
@@ -14,7 +14,7 @@
         pluginURL="&pluginURL;"
         icon="images/icon.png"
         min="6.9.0"
-        support="https://forums.unraid.net/topic/XXXXXXX">
+        support="https://forums.unraid.net/topic/201496-plugin-python-toolkit/">
 
 <CHANGES>
 ###2026.12.01 - Initial Release

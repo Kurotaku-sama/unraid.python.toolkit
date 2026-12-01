@@ -19,7 +19,7 @@ $foreign_commands = find_foreign_python_commands();
 <script>
 const plugin = "<?=$plugin?>";
 const plugin_name = "<?=plugin_title?>";
-const plugin_support_url = "";
+const plugin_support_url = "https://forums.unraid.net/topic/201496-plugin-python-toolkit/";
 const plugin_github_url = "https://github.com/Kurotaku-sama/unraid.python.toolkit";
 const cfg_pt = <?=json_encode($cfg_pt)?>;
 
