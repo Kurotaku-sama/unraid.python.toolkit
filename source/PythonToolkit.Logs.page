@@ -1,0 +1,20 @@
+Menu="PythonToolkit:5"
+Title="Logs"
+Tag="file-text-o"
+Markdown="false"
+---
+<div class="title"><span class="left"><i class="fa fa-file-text-o title"></i>Logs</span><span class="right"><i class="fa fa-question-circle title-help-icon" title="More about this in Help" onclick="open_help('logs')"></i></span></div>
+
+<div class="log-controls">
+    <div class="log-buttons">
+        <input type="button" value="Refresh" onclick="run_button_action(this, refresh_logs)">
+        <input type="button" id="log-actions-button" value="Log Actions" onclick="open_log_actions()" disabled>
+    </div>
+    <select id="log-source" onchange="load_log()"></select>
+</div>
+
+<pre id="log-content" class="log-content"></pre>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => refresh_logs());
+</script>

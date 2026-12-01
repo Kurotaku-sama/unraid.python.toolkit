@@ -1,0 +1,4 @@
+#!/bin/bash
+# Called by Unraid right before it unmounts the disks: Docker, VMs and shares are stopped, /mnt/user still exists
+# Runs 4_array_unmounting.sh of every running instance and waits for it, each script gets at most 3 minutes
+/usr/bin/php /usr/local/emhttp/plugins/python.toolkit/php/run_on_array_event.php unmounting > /dev/null 2>&1

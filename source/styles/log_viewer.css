@@ -1,0 +1,100 @@
+/* ========================
+   Logs Tab
+   ======================== */
+
+.log-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.log-controls input,
+.log-controls select {
+    margin: 0;
+}
+
+.log-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+/* Unraid gives every select the full width */
+.log-controls select {
+    width: 300px;
+    max-width: 100%;
+}
+
+/* On a narrow screen the dropdown takes a line of its own below the buttons */
+@media (max-width: 768px) {
+    .log-controls {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+.log-follow-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+}
+
+.log-content {
+    height: 60vh;
+    overflow: auto;
+    margin: 0 0 20px;
+    padding: 10px;
+    font-size: 12px;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    word-break: break-word;
+    background: var(--mild-background-color);
+    border: 1px solid var(--input-border-color);
+    border-radius: 3px;
+}
+
+/* ========================
+   Log Actions Dialog
+   ======================== */
+
+.log-actions-view {
+    text-align: left;
+}
+
+.log-actions-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+    cursor: pointer;
+}
+
+/* The list scrolls on its own, the border in the Unraid colors of the dialog shows where it ends */
+.log-actions-list {
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 8px 12px;
+    border: 2px solid transparent;
+    background:
+        linear-gradient(var(--swal2-background), var(--swal2-background)) padding-box,
+        linear-gradient(90deg, var(--brand-red, #e22828), var(--brand-orange, #ff8c2f)) border-box;
+}
+
+.log-actions-section {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.log-actions-section:first-child {
+    margin-top: 0;
+}
+
+.log-actions-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 0 2px 12px;
+    cursor: pointer;
+}

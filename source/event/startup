@@ -1,0 +1,7 @@
+#!/bin/bash
+# Called by Unraid once per boot when its web server starts, which happens after every plugin is installed
+# Unraid counts a plugin as installed only after its install script, so the update_cron of that script leaves it out
+# Here update_cron takes the cron file of the update schedules into the cron table of the system
+if [ -x /usr/local/sbin/update_cron ]; then
+    /usr/local/sbin/update_cron
+fi

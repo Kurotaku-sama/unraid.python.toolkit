@@ -1,0 +1,182 @@
+/* ========================
+   Help Dialog
+   ======================== */
+
+/* Note, search and topics, the same in the dialog and in the help window */
+.help-view {}
+
+/* The button in the title of the Help dialog that opens the help in a window of its own.
+   It sits in the upper right corner of the dialog, which is the nearest positioned element around it. */
+.help-window-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+    padding: 2px 8px;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: normal;
+    line-height: normal;
+    cursor: pointer;
+    user-select: none;
+    opacity: 0.75;
+}
+
+.help-window-button:hover {
+    opacity: 1;
+}
+
+/* Short note above the search field */
+.help-intro {
+    margin: 0 0 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: left;
+    color: var(--ui-secondary);
+}
+
+/* Live search above the topics */
+.help-search-wrapper {
+    margin: 0 0 12px;
+}
+
+input.help-search {
+    display: block;
+}
+
+/* Shown instead of the topics while a search finds nothing */
+.help-no-result {
+    text-align: center;
+    margin-bottom: 12px;
+    color: var(--ui-secondary);
+}
+
+.help-block {
+    background: var(--mild-background-color);
+    border: 1px solid var(--input-border-color);
+    border-radius: 3px;
+    margin-bottom: 8px;
+    text-align: left;
+}
+
+.help-block-header {
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+}
+
+/* The marker in the header of a found topic while a search runs, see show_help_topic() */
+.help-show-all {
+    display: none;
+    margin-left: auto;
+    padding: 1px 6px;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: normal;
+    white-space: nowrap;
+    opacity: 0.75;
+}
+
+.help-show-all:hover {
+    opacity: 1;
+}
+
+.help-searching .help-show-all {
+    display: inline-block;
+}
+
+/* Text and blocks of a topic, the collapsible element around it opens and closes it */
+.help-block-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 12px 12px 12px;
+    font-weight: normal;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.help-block-content p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.help-block-content ul,
+.help-block-content ol {
+    margin: 0;
+    padding-left: 18px;
+}
+
+/* Numbered steps, set explicitly since the page's own styles may remove list markers */
+.help-block-content ol {
+    list-style: decimal;
+}
+
+.help-block-content li {
+    margin-bottom: 6px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* A command to copy, long paths wrap instead of widening the dialog */
+.help-block-content pre {
+    margin: 0;
+    padding: 6px 8px;
+    border-radius: 3px;
+    background: rgba(128, 128, 128, 0.15);
+    font-size: 12px;
+    white-space: pre-wrap;
+    word-break: break-all;
+    text-align: left;
+}
+
+.help-block-content li:last-child {
+    margin-bottom: 0;
+}
+
+/* A real bold weight, the relative default "bolder" can end up barely different from the text around it */
+.help-block-content strong {
+    font-weight: 700;
+}
+
+/* Reference to another topic of the help, a click jumps there (see follow_help_link()) */
+.help-block-content .help-link {
+    font-weight: 700;
+    color: #e25e02;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.help-block-content .help-link:hover {
+    text-decoration: underline;
+}
+
+/* Blocks inside a block: a little smaller and set apart from the text of their parent */
+.help-block-content > .help-block {
+    margin-bottom: 0;
+}
+
+.help-depth-2 > .help-block-header,
+.help-depth-3 > .help-block-header {
+    padding: 8px 10px;
+    font-size: 13px;
+}
+
+/* ========================
+   Help Window
+   ======================== */
+
+/* The page of the help window (php/web_help_window.php), without Unraid's menus */
+.help-window {
+    padding: 20px;
+}
+
+.help-window-title {
+    margin: 0 0 15px;
+    text-align: center;
+}

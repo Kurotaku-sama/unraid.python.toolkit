@@ -1,0 +1,1154 @@
+/* ========================
+   Instance List
+   ======================== */
+
+.instance-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.instance-item {
+    background: var(--mild-background-color);
+    border: 1px solid var(--input-border-color);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.instance-header {
+    padding: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0, 0, 0, 0.06); /* Subtle veil darkens relative to the card's own background on every theme */
+}
+
+.instance-header .fa-chevron-right {
+    transition: transform 0.2s;
+}
+
+.instance-item.expanded .instance-header .fa-chevron-right {
+    transform: rotate(90deg);
+}
+
+.instance-name {
+    font-weight: bold;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.instance-version {
+    font-size: 12px;
+    color: var(--ui-secondary);
+    white-space: nowrap;
+}
+
+/* The commands of an instance, on the right end of its header */
+.instance-meta {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--ui-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.default-icon {
+    color: #fb0;
+}
+
+.update-available-icon {
+    color: #4caf50;
+}
+
+.header-spinner {
+    color: #00e0e0;
+}
+
+/* Status colors of an instance name, also used by the legend and the help */
+.state-ready {
+    color: #0f0;
+}
+
+.state-working {
+    color: #00e0e0;
+}
+
+.state-warning {
+    color: #fb0;
+}
+
+.state-error {
+    color: #f44;
+}
+
+.state-disabled {
+    color: #888;
+}
+
+html.Theme--white .state-ready,
+html.Theme--white .state-working,
+html.Theme--white .state-warning,
+html.Theme--white .state-error,
+html.Theme--white .default-icon,
+html.Theme--azure .state-ready,
+html.Theme--azure .state-working,
+html.Theme--azure .state-warning,
+html.Theme--azure .state-error,
+html.Theme--azure .default-icon {
+    filter: brightness(0.7);
+}
+
+/* ========================
+   Details (expanded panel)
+   ======================== */
+
+/* The single grid row grows from 0fr to 1fr, so the panel always takes exactly the height of its content */
+.instance-details {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    padding: 0 15px;
+
+    transition:
+        grid-template-rows 0.3s ease-in-out,
+        opacity 0.2s ease;
+}
+
+.instance-item.expanded .instance-details {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    border-top: 1px solid var(--input-border-color);
+
+    transition:
+        grid-template-rows 0.3s ease-in-out,
+        opacity 0.3s ease;
+}
+
+/* The one grid item of the panel, min-height 0 lets the collapsed row shrink below the height of the content */
+.instance-details-inner {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.instance-item.expanded .instance-details-inner {
+    padding: 12px 0;
+}
+
+/* Progress of a running job: its label and the newest log lines */
+.instance-job,
+.runtime-job {
+    border: 1px solid rgba(0, 200, 230, 0.5);
+    background: rgba(0, 200, 230, 0.06);
+    border-radius: 3px;
+    padding: 8px 10px;
+    margin-bottom: 12px;
+}
+
+.job-label {
+    font-weight: bold;
+    color: #00e0e0;
+}
+
+.job-log-tail {
+    margin: 6px 0 0;
+    font-size: 11px;
+    line-height: 1.4;
+    max-height: 110px;
+    overflow: hidden;
+    white-space: pre-wrap;
+    word-break: break-all;
+    color: var(--ui-secondary);
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+.status-message {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    margin-bottom: 8px;
+    border-radius: 3px;
+    font-size: 13px;
+}
+
+.status-message input {
+    margin-left: auto;
+}
+
+/* The text is one item next to the icon, it wraps inside instead of moving below the icon. A button of the message
+   still moves to a line of its own when there is no room left */
+.status-message .status-text {
+    flex: 1 1 200px;
+    min-width: 0;
+}
+
+.status-error {
+    border: 1px solid rgba(255, 68, 68, 0.5);
+    background: rgba(255, 68, 68, 0.08);
+}
+
+.status-warning {
+    border: 1px solid rgba(255, 187, 0, 0.5);
+    background: rgba(255, 187, 0, 0.08);
+}
+
+.status-update {
+    border: 1px solid rgba(76, 175, 80, 0.5);
+    background: rgba(76, 175, 80, 0.08);
+}
+
+.instance-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+/* Save & Apply and Discard share the row with the rearrange wrapper and a button pair, the gap of the row spaces
+   all of them alike */
+.instance-buttons input {
+    margin: 0;
+}
+
+/* Sits at the right end of the row, apart from the update buttons */
+.instance-actions .btn-make-default {
+    margin-left: auto;
+}
+
+/* ========================
+   Tabs inside an instance
+   ======================== */
+
+/* The tabs always stay on one line, on a very narrow screen they get narrower and shorten their text instead */
+.instance-tabs {
+    display: flex;
+    gap: 4px;
+    border-bottom: 1px solid var(--input-border-color);
+    margin-bottom: 12px;
+}
+
+.instance-tabs .instance-tab-button {
+    background: transparent;
+    border: 1px solid transparent;
+    border-bottom: none;
+    border-radius: 3px 3px 0 0;
+    /* 0 instead of Unraid's minimum width of buttons, a tab may get narrower than its text */
+    min-width: 0;
+    padding: 6px 14px;
+    margin: 0 0 -1px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--ui-secondary);
+    cursor: pointer;
+    font-size: 13px;
+    letter-spacing: normal;
+    text-transform: none;
+    box-shadow: none;
+}
+
+.instance-tabs .instance-tab-button:hover {
+    filter: brightness(1.4);
+}
+
+.instance-tabs .instance-tab-button.active {
+    border-color: var(--input-border-color);
+    background: var(--mild-background-color);
+    color: inherit;
+    font-weight: bold;
+}
+
+.instance-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.instance-facts,
+.package-facts {
+    font-size: 12px;
+    color: var(--ui-secondary);
+    text-align: center;
+    line-height: 1.6;
+    margin-top: 8px;
+}
+
+/* ========================
+   Package List
+   ======================== */
+
+/* Search field above the list, it filters the packages of this instance only. The sort dropdown next to it is only
+   shown on small screens, where the header cannot be clicked */
+.package-search-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    margin-bottom: 6px;
+}
+
+.package-search-row .package-sort-select {
+    display: none;
+    margin: 0;
+    font-size: 13px;
+}
+
+.package-search-wrapper {
+    width: 260px;
+    max-width: 100%;
+}
+
+.package-search-row .package-search {
+    margin: 0;
+    padding: 3px 4px;
+    font-size: 13px;
+}
+
+/* The package tab is the container the cards of narrow lists ask for, its own width decides and not the one of the
+   window (the Unraid menu and the frame of the instance take some of it) */
+/* The facts and the buttons of the settings tab stand centered below the column of the fields,
+   indented by the label column and as wide as a field */
+.instance-tab-panel[data-tab="settings"] > .instance-facts,
+.instance-tab-panel[data-tab="settings"] > .instance-buttons {
+    max-width: 400px;
+    margin-left: calc(220px + 2rem);
+}
+
+.instance-tab-panel[data-tab="packages"] {
+    container: package-panel / inline-size;
+}
+
+/* The whole list is one grid, so every column is as wide as the widest value or title of all lines: header, packages
+   and the entry to add one take over its columns (subgrid). Name and installed version follow their longest value
+   up to a limit, a longer one wraps. Dependency count and dates are as wide as their values and titles, the fixed
+   version has room for a typical version, the notes take the rest */
+.package-list {
+    display: grid;
+    grid-template-columns: fit-content(220px) 110px fit-content(160px) max-content max-content max-content minmax(100px, 1fr) 20px;
+    column-gap: 10px;
+    font-size: 13px;
+}
+
+/* Every line spans all columns, the row inside a package as well, otherwise its subgrid would only get one column */
+.package-list > *,
+.package-entry > .package-grid {
+    grid-column: 1 / -1;
+}
+
+.package-list > .package-entry,
+.package-list > .package-grid,
+.package-entry > .package-grid {
+    display: grid;
+    grid-template-columns: subgrid;
+}
+
+.package-grid {
+    align-items: center;
+    padding: 3px 6px;
+}
+
+/* Every cell has its column in the first line of its package, failure and dependencies follow below it */
+.package-cell-name { grid-column: 1; grid-row: 1; }
+.package-cell-version { grid-column: 2; grid-row: 1; }
+.package-cell-installed { grid-column: 3; grid-row: 1; }
+.package-cell-dependencies { grid-column: 4; grid-row: 1; }
+.package-cell-installed-on { grid-column: 5; grid-row: 1; }
+.package-cell-updated-on { grid-column: 6; grid-row: 1; }
+.package-cell-notes { grid-column: 7; grid-row: 1; }
+.package-cell-remove { grid-column: 8; grid-row: 1; }
+
+/* Grid items would otherwise refuse to get narrower than their content, e.g. a long name or a note */
+.package-grid > div,
+.package-card-fields > div {
+    min-width: 0;
+}
+
+.package-header {
+    font-weight: bold;
+    white-space: nowrap;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--input-border-color);
+}
+
+/* Header texts sort the list, the arrows show by which column and in which direction */
+.package-sort {
+    cursor: pointer;
+    user-select: none;
+}
+
+.package-sort:hover {
+    filter: brightness(1.5);
+}
+
+.package-sort-icon {
+    margin-left: 2px;
+    transition: transform 0.2s;
+}
+
+/* Both arrows stay faded while the column does not sort the list */
+.package-sort-icon.fa-sort {
+    opacity: 0.35;
+}
+
+.package-sort-icon.descending {
+    transform: rotate(180deg);
+}
+
+/* One package with its failure and its dependencies below it, the line between packages is its border */
+.package-entry {
+    border-bottom: 1px solid rgba(128, 128, 128, 0.15);
+}
+
+.package-add-entry {
+    border-bottom: none;
+}
+
+/* Setting Limit Package List Height: a long list scrolls inside, at most 500px high and never more than 60% of the window.
+   The header sticks to the top and the entry to add a package to the bottom. Both need the background of the item,
+   the packages scroll beneath them */
+.package-list-limited {
+    max-height: min(500px, 60vh);
+    overflow-y: auto;
+}
+
+.package-list-limited .package-header,
+.package-list-limited .package-add-entry {
+    position: sticky;
+    z-index: 1;
+    background: var(--mild-background-color);
+}
+
+.package-list-limited .package-header {
+    top: 0;
+}
+
+.package-list-limited .package-add-entry {
+    bottom: 0;
+    border-top: 1px solid var(--input-border-color);
+}
+
+/* While rearranging every package can be dragged, editing waits until the order is saved: no entry to add a package,
+   no remove icons, no sorting by the column titles */
+.package-list-rearranging .package-entry[data-key] {
+    cursor: grab;
+}
+
+.package-list-rearranging .package-add-entry,
+.package-list-rearranging .package-cell-remove i {
+    display: none;
+}
+
+.package-list-rearranging .package-sort {
+    pointer-events: none;
+}
+
+.package-list-rearranging .package-cell-name {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* The header text starts above the names, the handles take the width in front of them */
+.package-list-rearranging .package-header .package-cell-name {
+    padding-left: 16px;
+}
+
+/* Two vertical ellipses side by side, the same handle as in User Scripts Enhanced.
+   The glyph brings space on both sides that the negative letter spacing takes away. */
+.package-drag-handle {
+    flex: 0 0 auto;
+    opacity: 0.6;
+    letter-spacing: -0.5em;
+}
+
+/* The body of a package card only has a box of its own on small screens, in the wide list its cells are cells of the
+   row (see build_package_panel_html()). The dependencies of a package take a line of their own below the row */
+.package-card-body,
+.package-card-fields {
+    display: contents;
+}
+
+.package-failure,
+.package-dependency-list {
+    grid-column: 1 / -1;
+}
+
+/* Only the cards of small screens open, name the dependency count and use the textarea for the note, the wide list
+   uses none of them */
+.package-card-chevron,
+.package-dependency-word,
+.package-notes-textarea {
+    display: none;
+}
+
+.package-entry-dragging {
+    opacity: 0.4;
+}
+
+/* A disabled button gets no mouse events in every browser, the wrapper around Rearrange carries its tooltip instead */
+.rearrange-button-wrapper {
+    display: inline-block;
+}
+
+.rearrange-button-wrapper input:disabled {
+    pointer-events: none;
+}
+
+/* Two buttons that always share one line and the same width (Check for Updates and Update Packages, Import and
+   Export). When the line gets too narrow both shrink alike and shorten their text with an ellipsis, the import and
+   export buttons keep ".txt" visible behind it: "Import requi....txt" */
+.button-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.button-pair button {
+    display: flex;
+    justify-content: center;
+    min-width: 0;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.button-pair .button-text-start {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Unraid gives text inputs a large height, padding and margin, inside the list a slim field is enough */
+.package-list input[type="text"] {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 3px 4px;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+/* The name of a stored package is plain text, the padding puts it on the line of the text in the input fields */
+.package-name {
+    display: block;
+    padding: 0 5px;
+    overflow-wrap: anywhere;
+}
+
+.package-cell-dependencies,
+.package-cell-installed-on,
+.package-cell-updated-on {
+    white-space: nowrap;
+}
+
+/* The installed version has a narrow column, an available update moves to a second line and a very long version
+   breaks instead of running into the next column */
+.package-cell-installed {
+    overflow-wrap: anywhere;
+}
+
+.package-cell-installed-on,
+.package-cell-updated-on {
+    color: var(--ui-secondary);
+}
+
+/* Packages the search leaves out. The list and the cards give every entry a display of its own,
+   the extra weight wins over both */
+.package-list > .package-entry.package-search-hidden {
+    display: none;
+}
+
+/* Same yellow as the reason of a failed or waiting package below it */
+.package-not-installed {
+    color: #fb0;
+    font-style: italic;
+}
+
+.package-update {
+    color: #4caf50;
+    font-weight: bold;
+}
+
+.package-warning-icon {
+    color: #fb0;
+}
+
+/* The red bar runs down the whole package, its failure line included */
+.package-entry-failed {
+    box-shadow: inset 3px 0 0 #f44;
+}
+
+/* A package waiting for a build for this Python gets a yellow bar, it is expected and no failure */
+.package-entry-waiting {
+    box-shadow: inset 3px 0 0 #fb0;
+}
+
+/* Inside the row the grid already adds 6px on the left, together it starts below the name */
+.package-failure {
+    padding: 0 0 1px 12px;
+    color: #f44;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.package-waiting {
+    color: #fb0;
+}
+
+.package-cell-remove {
+    text-align: center;
+}
+
+.package-cell-remove i {
+    cursor: pointer;
+    color: var(--ui-secondary);
+}
+
+.package-cell-remove i:hover {
+    filter: brightness(1.5);
+}
+
+/* Count of the dependencies, a click slides them open below the package */
+.package-dependency-toggle {
+    color: var(--ui-secondary);
+    cursor: pointer;
+    user-select: none;
+}
+
+.package-dependency-toggle:hover {
+    filter: brightness(1.5);
+}
+
+/* One caret turned by 90 degrees when open, its box keeps its width so the text behind it never moves */
+.package-dependency-toggle i {
+    width: 9px;
+    text-align: center;
+    transition: transform 0.2s;
+}
+
+.package-dependency-toggle.expanded i {
+    transform: rotate(90deg);
+}
+
+/* Content that slides open and closed, slide_content() sets a real pixel height only during the transition */
+.slide-content {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.3s ease-in-out;
+}
+
+.slide-content.expanded {
+    max-height: none;
+}
+
+.package-dependency-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    padding: 0 6px 6px 18px;
+}
+
+.package-dependency-chip {
+    padding: 1px 6px;
+    font-size: 11px;
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    border-radius: 3px;
+}
+
+.package-dependency-version {
+    color: var(--ui-secondary);
+}
+
+/* A dependency the last update check found a newer version of, green like the update arrow of a listed package */
+.package-dependency-chip-update {
+    background: rgba(76, 175, 80, 0.2);
+    border-color: #4caf50;
+}
+
+.package-dependency-chip-update .package-dependency-version {
+    color: #4caf50;
+    font-weight: bold;
+}
+
+/* The arrow behind a dependency count, see dependency_update_icon_html in package_list.js */
+.package-dependency-update-icon {
+    color: #4caf50;
+}
+
+.package-empty {
+    text-align: center;
+    color: var(--ui-secondary);
+    padding: 12px;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.15);
+}
+
+/* Every dependency of the list with the packages that need it as tooltip */
+.dependency-overview {
+    margin-top: 8px;
+    font-size: 12px;
+}
+
+.dependency-overview-hint {
+    margin: 6px 0 4px 0;
+    font-size: 11px;
+    color: var(--ui-secondary);
+}
+
+.dependency-overview .package-dependency-chips {
+    padding: 0 0 4px 0;
+}
+
+.dependency-overview .package-dependency-chip {
+    cursor: help;
+}
+
+/* ========================
+   Settings Tab
+   ======================== */
+
+/* One setting: the label on the left, its field or text on the right.
+   Every row has the same small gap to the next, also where rows are hidden or shown. */
+/* Label and value stand at the left edge with fixed widths, on a wide screen nothing drifts towards the middle */
+.setting-row {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    column-gap: 2rem;
+    align-items: baseline;
+    padding: 6px 0;
+}
+
+.setting-label {
+    font-weight: 600;
+    text-align: right;
+}
+
+/* The parts of a value stand below each other, min-width 0 lets the column shrink below its content */
+.setting-value {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.setting-value input[type="text"],
+.setting-value select,
+.setting-value textarea {
+    max-width: 400px;
+}
+
+/* On a narrow screen the label stands above its field */
+@media (max-width: 768px) {
+    .setting-row {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 0.5rem;
+    }
+
+    .instance-tab-panel[data-tab="settings"] > .instance-facts,
+    .instance-tab-panel[data-tab="settings"] > .instance-buttons {
+        max-width: none;
+        margin-left: 0;
+    }
+
+    .setting-label {
+        text-align: left;
+    }
+}
+
+.alias-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-right: 14px;
+    cursor: pointer;
+}
+
+.schedule-custom-input {
+    margin-left: 10px;
+    max-width: 200px;
+}
+
+/* ========================
+   Scripts Tab
+   ======================== */
+
+.script-chooser {
+    margin-bottom: 8px;
+}
+
+.script-chooser select {
+    margin: 0;
+}
+
+/* The handle in the lower right corner changes the height of the editor, see open_script_editor().
+   The div raises the weight above the dracula theme, which loads later and removes the border */
+.script-editor-area div.CodeMirror {
+    border: 1px solid var(--input-border-color);
+    border-radius: 3px;
+    font-size: 13px;
+    resize: vertical;
+    min-height: 120px;
+}
+
+.script-facts {
+    font-size: 12px;
+    color: var(--ui-secondary);
+    text-align: center;
+    line-height: 1.6;
+    margin-top: 8px;
+}
+
+/* ========================
+   Legend
+   ======================== */
+
+/* The legend sits between the instances and the Python versions, so it keeps a normal distance to both instead
+   of the large top margin it would need at the end of a page */
+.instance-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 10px 0 20px;
+    padding: 10px 14px;
+    background: var(--mild-background-color);
+    border: 1px solid var(--input-border-color);
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.instance-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: break-word;
+}
+
+/* The help icon of the legend sits at its right end, like the help icons of the section titles */
+.instance-legend > .field-help-icon {
+    align-self: center;
+    margin-left: auto;
+}
+
+.legend-swatch {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+/* ========================
+   Python Versions
+   ======================== */
+
+.runtime-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.runtime-item {
+    background: var(--mild-background-color);
+    border: 1px solid var(--input-border-color);
+    border-radius: 3px;
+    padding: 8px 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+/* The buttons of a version sit at the right end of its row */
+.runtime-buttons {
+    display: flex;
+    margin-left: auto;
+}
+
+.runtime-newer {
+    font-size: 12px;
+    color: #4caf50;
+    font-weight: bold;
+}
+
+.runtime-version {
+    font-weight: bold;
+}
+
+.runtime-meta,
+.runtime-usage {
+    font-size: 12px;
+    color: var(--ui-secondary);
+}
+
+.runtime-unused {
+    font-style: italic;
+}
+
+.boot-usage {
+    font-size: 12px;
+    color: var(--ui-secondary);
+    margin: 10px 0 20px;
+}
+
+/* ========================
+   Add Instance
+   ======================== */
+
+.add-instance-panel {
+    container: add-instance / inline-size;
+    border: 1px solid #e25e02;
+    border-radius: 3px;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    background: var(--mild-background-color);
+}
+
+.add-instance-title {
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+/* The fields of the new instance on the left, the migration on the right, two columns as wide as their fields
+   (label and a 400px field) and at the left edge. A form too narrow for two full columns shows them below each other.
+   The buttons span the columns, so they are centered below the fields and not below the whole page */
+.add-instance-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 660px));
+    justify-content: start;
+    gap: 0 30px;
+}
+
+.add-instance-columns > .instance-buttons {
+    grid-column: 1 / -1;
+}
+
+.add-instance-column {
+    min-width: 0;
+}
+
+.migrate-option {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    cursor: pointer;
+}
+
+@container add-instance (max-width: 1380px) {
+    .add-instance-columns {
+        grid-template-columns: minmax(0, 660px);
+    }
+}
+
+/* ========================
+   Responsive
+   ======================== */
+
+@media (max-width: 800px) {
+    .instance-meta {
+        display: none;
+    }
+}
+
+/* On a phone the tabs move closer together, so all three fit next to each other */
+@media (max-width: 480px) {
+    .instance-tabs .instance-tab-button {
+        padding: 6px 8px;
+    }
+}
+
+/* The columns of the package list need about 750px with typical values, below that every package becomes a card that opens like an
+   instance: its header line shows the name, the installed version and remove, a click on name or version slides the
+   body open. The body lists every field with its label (data-label) above it, the dates side by side. The header of
+   the list goes, the entry to add a package stays a plain line with placeholders */
+@container package-panel (max-width: 760px) {
+    /* As specific as the rule that makes the header a grid, so hiding it wins */
+    .package-list > .package-header {
+        display: none;
+    }
+
+    /* The cards have columns of their own, the grid of the whole list is not used */
+    .package-list,
+    .package-list > .package-entry {
+        display: block;
+    }
+
+    .package-cell-name { grid-area: name; }
+    .package-cell-version { grid-area: version; }
+    .package-cell-installed { grid-area: installed; }
+    .package-cell-notes { grid-area: notes; }
+    .package-cell-remove { grid-area: remove; }
+
+    .package-search-row .package-sort-select {
+        display: inline-block;
+    }
+
+    .package-entry[data-key] {
+        margin-bottom: 6px;
+        border: 1px solid var(--input-border-color);
+        border-radius: 3px;
+        overflow: hidden;
+    }
+
+    .package-entry[data-key] .package-grid {
+        grid-template-columns: minmax(0, 1fr) auto 24px;
+        grid-template-areas:
+            "name installed remove"
+            "body body body";
+        column-gap: 0;
+        padding: 0;
+    }
+
+    /* The header line of the card, name and version open it */
+    .package-entry[data-key] .package-cell-name,
+    .package-entry[data-key] .package-cell-installed,
+    .package-entry[data-key] .package-cell-remove {
+        align-self: stretch;
+        display: flex;
+        align-items: center;
+        padding: 6px 8px;
+        background: rgba(0, 0, 0, 0.06);
+    }
+
+    .package-entry[data-key] .package-cell-name,
+    .package-entry[data-key] .package-cell-installed {
+        cursor: pointer;
+    }
+
+    .package-entry[data-key] .package-cell-name {
+        gap: 6px;
+    }
+
+    .package-entry[data-key] .package-cell-installed {
+        justify-content: flex-end;
+        white-space: nowrap;
+    }
+
+    .package-entry[data-key] .package-cell-remove {
+        justify-content: center;
+        padding-left: 0;
+    }
+
+    .package-card-chevron {
+        display: inline-block;
+        flex: 0 0 auto;
+        font-size: 11px;
+        transition: transform 0.2s;
+    }
+
+    .package-entry-open .package-card-chevron {
+        transform: rotate(90deg);
+    }
+
+    .package-name {
+        padding: 0;
+        font-weight: bold;
+    }
+
+    /* The body slides open and closed like the other slide contents, see slide_content() */
+    .package-card-body {
+        display: block;
+        grid-area: body;
+        overflow: hidden;
+        max-height: 0;
+        transition: max-height 0.3s ease-in-out;
+    }
+
+    .package-card-body.expanded {
+        max-height: none;
+    }
+
+    /* The fields wrap, a field without content is left out and leaves no gap behind */
+    .package-card-fields {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 10px 8px;
+    }
+
+    .package-card-fields > div {
+        flex: 1 1 100%;
+    }
+
+    /* The dates come first, the dependencies last, so their list opens right below the line that opens it. A failure
+       closes the card */
+    .package-card-fields > .package-cell-version { order: 1; }
+    .package-card-fields > .package-cell-notes { order: 2; }
+    .package-card-fields > .package-cell-installed-on { order: 3; }
+    .package-card-fields > .package-cell-updated-on { order: 4; }
+    .package-card-fields > .package-cell-dependencies { order: 5; }
+    .package-card-fields > .package-dependency-list { order: 6; }
+    .package-card-fields > .package-failure { order: 7; }
+
+    .package-card-fields > [data-label]:empty {
+        display: none;
+    }
+
+    /* Every field names itself above its content, like the settings of an instance. Short values (dependency count
+       and dates) stand right behind their label instead */
+    .package-card-fields > [data-label]::before {
+        content: attr(data-label) ":";
+        display: block;
+        margin-bottom: 3px;
+        font-weight: bold;
+    }
+
+    .package-card-fields > .package-cell-dependencies::before,
+    .package-card-fields > .package-cell-installed-on::before,
+    .package-card-fields > .package-cell-updated-on::before {
+        display: inline;
+        margin: 0 6px 0 0;
+    }
+
+    /* The note wraps onto further lines instead of hiding its end, the textarea looks like the other fields: only a
+       line below, no frame and no handle to resize it. Its height follows the text, see resize_notes_textarea() */
+    .package-entry[data-key] .package-notes-input {
+        display: none;
+    }
+
+    .package-entry[data-key] .package-notes-textarea {
+        display: block;
+        width: 100%;
+        min-height: 0;
+        margin: 0;
+        padding: 3px 4px;
+        font-size: 13px;
+        line-height: 1.4;
+        border: 0;
+        border-bottom: 1px solid var(--input-border-color);
+        resize: none;
+        overflow: hidden;
+        box-sizing: border-box;
+    }
+
+    .package-dependency-word {
+        display: inline;
+    }
+
+    /* The failure is a field of the opened card, the red bar on the left of the card shows it while closed */
+    .package-entry[data-key] .package-failure {
+        padding: 0;
+    }
+
+    .package-add-entry .package-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) 20px;
+        grid-template-areas:
+            "name name name remove"
+            "version notes notes notes";
+        row-gap: 6px;
+        padding: 8px 0 0;
+    }
+}

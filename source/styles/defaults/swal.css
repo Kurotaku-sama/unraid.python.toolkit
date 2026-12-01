@@ -1,0 +1,85 @@
+/* ========================
+   Dialog Frame
+   ======================== */
+
+/* Border in the Unraid colors, the fallbacks cover Unraid 6 */
+.swal2-popup {
+    border: 2px solid transparent;
+    background:
+        linear-gradient(var(--swal2-background), var(--swal2-background)) padding-box,
+        linear-gradient(90deg, var(--brand-red, #e22828), var(--brand-orange, #ff8c2f)) border-box;
+}
+
+/* Unraid sets the root font to 10px, the dialog takes the text size of the page instead */
+.swal2-popup {
+    font-size: inherit;
+}
+
+/* Plain text dialogs show their line breaks (\n) */
+.swal2-html-container:not(:has(*)) {
+    white-space: pre-line;
+}
+
+/* ========================
+   Dialog Fields
+   ======================== */
+
+/* Fields look like Unraid fields: only a bottom line, also when focused */
+.swal2-popup .swal2-input,
+.swal2-popup .swal2-textarea,
+.swal2-popup .swal2-input:focus,
+.swal2-popup .swal2-textarea:focus {
+    box-sizing: border-box;
+    width: calc(100% - 3.2em);
+    margin-left: 1.6em;
+    margin-right: 1.6em;
+    border: 0 solid var(--input-border-color, #666);
+    border-bottom-width: 1px;
+    border-radius: 0;
+    background-color: transparent;
+    box-shadow: none;
+    outline: none;
+}
+
+/* ========================
+   Position and Size
+   ======================== */
+
+/* Above Unraid's footer, below its own SweetAlert 1 dialogs (99999) */
+.swal2-container {
+    z-index: 10000;
+    padding: 1.25em;
+}
+
+/* A title gives up its own position, an element inside it (Open in Window of the Help) sits in the dialog corner */
+.swal2-popup .swal2-title {
+    position: static;
+}
+
+/* The dialog fits the window, it only scrolls when even title and buttons do not fit */
+.swal2-popup {
+    max-height: calc(100vh - 2.5em);
+    overflow-y: auto;
+}
+
+/* A long content scrolls in its own area, title and buttons stay in view */
+.swal2-html-container {
+    max-height: calc(100vh - 12em);
+    overflow-y: auto;
+}
+
+/* Scrolling content fades out in the padding, the extra bottom padding is taken off the height */
+.swal2-popup:not(.swal2-toast) .swal2-html-container {
+    max-height: calc(100vh - 12.7em);
+    padding-bottom: 1em;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 1em, #000 calc(100% - 1em), transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 1em, #000 calc(100% - 1em), transparent);
+}
+
+/* Dialog images (About icon) at most 80px, proportions kept */
+.swal2-popup > .swal2-image {
+    max-width: 80px;
+    max-height: 80px;
+    width: auto;
+    height: auto;
+}

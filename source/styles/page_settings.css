@@ -1,0 +1,210 @@
+/* ========================
+   Info Panel and Hints
+   ======================== */
+
+/* Warning on top of the page while something else provides Python */
+.plugin-warning {
+    background-color: #ffcc00;
+    color: #000;
+    padding: 10px;
+    border: 2px solid #ff9900;
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.plugin-warning a {
+    color: #0000ff;
+    text-decoration: underline;
+}
+
+.section-info-hint {
+    font-size: 12px;
+    color: var(--ui-secondary);
+    margin: 0 0 10px 0;
+}
+
+.section-info-hint i {
+    margin-right: 4px;
+}
+
+.section-buttons {
+    margin-bottom: 10px;
+}
+
+.panel-info-text {
+    padding: 20px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Help icon behind the label of a setting, the tooltip explains it, a click opens Help at its section */
+.field-help-icon {
+    cursor: help;
+    color: var(--ui-secondary);
+}
+
+.field-help-icon:hover {
+    filter: brightness(1.5);
+}
+
+/* Help icon at the right of a title, a click opens Help at the topic of that section */
+.title-help-icon {
+    cursor: pointer;
+    color: var(--ui-secondary);
+}
+
+.title-help-icon:hover {
+    filter: brightness(1.5);
+}
+
+/* Small grey text next to a setting */
+.setting-hint {
+    font-size: 11px;
+    color: var(--ui-secondary);
+    margin-left: 8px;
+}
+
+/* Package commands in the hint, colored by who holds the name: this instance, another instance, nobody or
+   something else. Green and yellow are the colors of the package list */
+.package-command-active {
+    color: #4caf50;
+}
+
+.package-command-instance {
+    color: #fb0;
+}
+
+.package-command-inactive,
+.package-command-foreign {
+    color: var(--ui-secondary);
+}
+
+/* Labels behind a Python version: end of life and pre-release */
+.badge {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.badge-warning {
+    background: rgba(255, 170, 0, 0.18);
+    color: #fb0;
+    border: 1px solid rgba(255, 170, 0, 0.5);
+}
+
+.badge-muted {
+    background: rgba(128, 128, 128, 0.15);
+    color: #999;
+    border: 1px solid rgba(128, 128, 128, 0.5);
+}
+
+.badge-info {
+    background: rgba(0, 200, 230, 0.15);
+    color: #00e0e0;
+    border: 1px solid rgba(0, 200, 230, 0.5);
+}
+
+.no-entries {
+    padding: 15px;
+    text-align: center;
+    color: var(--ui-secondary);
+}
+
+/* ========================
+   List Loading Indicator
+   ======================== */
+
+/* Shown by show_list_loading() until a list's first response arrives */
+.list-loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 25px;
+    color: var(--ui-secondary);
+}
+
+.list-loading i {
+    font-size: 22px;
+}
+
+/* ========================
+   Dialogs
+   ======================== */
+
+.swal-text-left {
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+select.swal-select {
+    display: block;
+    width: 100%;
+    margin: 12px 0;
+}
+
+/* Checkboxes below a version dropdown that add the older builds and the pre-releases, the hint or error of each sits
+   right below it */
+.extra-builds-options {
+    text-align: left;
+    margin: 4px 0 12px;
+}
+
+.extra-builds-option + .extra-builds-option {
+    margin-top: 4px;
+}
+
+.extra-builds-option label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.extra-builds-hint {
+    display: block;
+    margin: 4px 0 0;
+    line-height: 1.4;
+}
+
+.extra-builds-hint:empty {
+    display: none;
+}
+
+.update-list {
+    text-align: left;
+    max-height: 260px;
+    overflow-y: auto;
+    margin: 0 0 12px;
+    padding-left: 20px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* The changes of Save & Apply carry an icon each (added, removed, version, note), it takes the place of the bullet */
+.package-change-list {
+    list-style: none;
+    padding-left: 4px;
+}
+
+.package-change-list i {
+    width: 16px;
+    text-align: center;
+    margin-right: 4px;
+}
+
+/* ========================
+   Theme Adjustments
+   ======================== */
+
+/* The vivid neon colors are barely readable on a light background, dimmed down while keeping their ratio */
+html.Theme--white .badge,
+html.Theme--azure .badge {
+    filter: brightness(0.7);
+}

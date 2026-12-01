@@ -1,0 +1,4 @@
+#!/bin/bash
+# Called by Unraid every time the array has started and its disks are mounted
+# Runs 2_array_started.sh of every enabled instance in the background, the start of the array never waits for it
+/usr/bin/php /usr/local/emhttp/plugins/python.toolkit/php/run_on_array_event.php start > /dev/null 2>&1 &

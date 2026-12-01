@@ -1,0 +1,162 @@
+Menu="PythonToolkit:3"
+Title="Settings"
+Tag="cogs"
+Markdown="false"
+---
+
+<form method="POST" action="/update.php" target="progressFrame">
+    <input type="hidden" name="#file" value="<?=$plugin?>/<?=$plugin?>.cfg">
+    <input type="hidden" name="#include" value="plugins/<?=$plugin?>/php/web_pre_save_hook.php">
+
+    <div class="title"><span class="left"><i class="fa fa-cubes title"></i>Packages and Updates</span><span class="right"><i class="fa fa-question-circle title-help-icon" title="More about this in Help" onclick="open_help('settings_general')"></i></span></div>
+
+    <? render_text_field("Package Index", "index_url", $cfg_pt['index_url'] ?? '', "https://pypi.org/simple"); ?>
+
+    <blockquote class="inline_help">
+        <p>Where pip looks for packages. Leave it empty for the official index (PyPI), or enter a mirror, e.g. https://pypi.example.com/simple.
+        Only http and https addresses are accepted, an invalid entry is removed when you click Apply. A space inside the URL is saved as %20.</p>
+    </blockquote>
+
+    <?
+    // The cfg file keeps the URLs on one line separated by a space, the editor shows one URL per line.
+    // The pre save hook joins the lines again
+    render_textarea_field("Extra Package Indexes", "extra_index_urls", str_replace(' ', "\n", $cfg_pt['extra_index_urls'] ?? ''));
+    ?>
+
+    <blockquote class="inline_help">
+        <p>Further package sources pip looks at in addition to the main one. Every line is one URL, a space inside a URL is saved as %20.
+        Useful for packages that are not on PyPI, e.g. a company or hobby index. pip takes the highest version it finds in all sources together.
+        Only http and https addresses are accepted, an invalid line is removed when you click Apply.</p>
+    </blockquote>
+
+    <? render_select_field("Remove Unused Python Versions", "remove_unused_runtimes", $cfg_pt['remove_unused_runtimes'] ?? 'yes'); ?>
+
+    <blockquote class="inline_help">
+        <p>After Python of an instance was updated (e.g. 3.14.2 to 3.14.3), the archive of the old version is deleted from the boot drive when no other instance uses it.
+        Choose "No" to keep old archives, you can delete them yourself under Python Versions.</p>
+    </blockquote>
+
+    <? render_select_field("Update Inactive Instances", "update_inactive_instances", $cfg_pt['update_inactive_instances'] ?? 'no'); ?>
+
+    <blockquote class="inline_help">
+        <p>Whether instances that are not enabled are updated at all. With "No" a disabled instance is never updated by its schedule or by run_updates.php, only run_updates.php with --force does it.
+        With "Yes" an inactive instance with Automatic Python Updates or Automatic Package Updates switched on is kept up to date as well, so it is fresh when you enable it again, and run_updates.php includes it.
+        For package updates its Python is extracted into RAM for a moment and removed again afterwards, its scripts do not run and it gets no commands.</p>
+    </blockquote>
+
+    <div class="title"><span class="left"><i class="fa fa-paint-brush title"></i>Appearance</span><span class="right"><i class="fa fa-question-circle title-help-icon" title="More about this in Help" onclick="open_help('settings_appearance')"></i></span></div>
+
+    <? render_select_field("Remember Open Instances", "remember_open_instances", $cfg_pt['remember_open_instances'] ?? 'yes'); ?>
+
+    <blockquote class="inline_help">
+        <p>Whether the page keeps the opened instances open after it is reloaded. This is stored in this browser only, another browser or computer starts with everything closed.
+        "No" also removes what this browser stored.</p>
+    </blockquote>
+
+    <?
+    // The fields the instance list can be sorted by with their direction, read by sort_instance_list() in instance_list.js
+    $instance_sort_options = [
+        'created:asc' => 'Date added (oldest first)',
+        'created:desc' => 'Date added (newest first)',
+        'name:asc' => 'Name (A to Z)',
+        'name:desc' => 'Name (Z to A)',
+        'version:asc' => 'Python version (oldest first)',
+        'version:desc' => 'Python version (newest first)'
+    ];
+
+    render_select_field("Instance Sorting", "instance_sorting", $cfg_pt['instance_sorting'] ?? 'version:desc', $instance_sort_options, "");
+    ?>
+
+    <blockquote class="inline_help">
+        <p>The order of the instances on the Instances tab. The default instance always comes first, every other instance follows in this order.
+        It only changes what you see: when two instances bring the same package command, the default instance keeps it, otherwise the one added first.</p>
+    </blockquote>
+
+    <? render_select_field("Separate Disabled Instances", "separate_disabled_instances", $cfg_pt['separate_disabled_instances'] ?? 'yes'); ?>
+
+    <blockquote class="inline_help">
+        <p>Whether disabled instances are listed after all enabled ones, sorted the same way among themselves. With "No" they are mixed in with the enabled instances.
+        A disabled default instance still comes first.</p>
+    </blockquote>
+
+    <? render_select_field("Package Search Includes Dependencies", "package_search_includes_dependencies", $cfg_pt['package_search_includes_dependencies'] ?? 'yes'); ?>
+
+    <blockquote class="inline_help">
+        <p>Whether the search above the package list of an instance also finds a package by the packages it pulls in. E.g. "cffi" also shows every package that needs cffi.</p>
+    </blockquote>
+
+    <? render_select_field("Package Search Includes Notes", "package_search_includes_notes", $cfg_pt['package_search_includes_notes'] ?? 'yes'); ?>
+
+    <blockquote class="inline_help">
+        <p>Whether the search above the package list of an instance also looks at the notes of the packages. With "No" it does not look at the notes.</p>
+    </blockquote>
+
+    <?
+    // The columns of the package list in the order of its header, the same keys as package_sort_columns in
+    // package_list.js. Every column can sort ascending and descending, "List order" keeps the order of the list
+    $package_sort_columns = ['name' => 'Package', 'version' => 'Fixed Version', 'installed' => 'Installed', 'dependencies' => 'Deps', 'installed_on' => 'Installed On', 'updated_on' => 'Updated On', 'notes' => 'Notes'];
+    $package_sort_options = ['' => 'List order'];
+
+    foreach ($package_sort_columns as $column => $label) {
+        $package_sort_options["{$column}:asc"] = "{$label} (ascending)";
+        $package_sort_options["{$column}:desc"] = "{$label} (descending)";
+    }
+
+    render_select_field("Default Package Sorting", "default_package_sorting", $cfg_pt['default_package_sorting'] ?? '', $package_sort_options, "");
+    ?>
+
+    <blockquote class="inline_help">
+        <p>How the package list of every instance is sorted when the page is loaded, by one of its columns, e.g. "Package (ascending)" sorts the packages by name from A to Z.
+        A click on a column title above a list sorts that list differently, until the page is reloaded. The package list itself is not changed by sorting.
+        "List order" shows the packages in the order they are stored, which you can set yourself with Rearrange below the list.</p>
+    </blockquote>
+
+    <? render_select_field("Limit Package List Height", "limit_package_list_height", $cfg_pt['limit_package_list_height'] ?? 'yes'); ?>
+
+    <blockquote class="inline_help">
+        <p>Whether a long package list gets a limited height and scrolls inside, the column titles and the line to add a package stay visible. With "No" the list is always as long as its packages.</p>
+    </blockquote>
+
+    <? render_select_field("Refresh Processes Automatically", "refresh_processes_automatically", $cfg_pt['refresh_processes_automatically'] ?? 'no'); ?>
+
+    <blockquote class="inline_help">
+        <p>Whether "Refresh automatically" on the Processes tab is ticked when the page is loaded. The checkbox itself switches it on and off until the next reload.</p>
+    </blockquote>
+
+    <? render_number_field("Processes Refresh Interval", "processes_refresh_interval", $cfg_pt['processes_refresh_interval'] ?? 10, 1, 60); ?>
+
+    <blockquote class="inline_help">
+        <p>How many seconds pass between two refreshes of the Processes tab, from 1 to 60.</p>
+    </blockquote>
+
+
+    <div class="title"><span class="left"><i class="fa fa-bell title"></i>Notifications</span><span class="right"><i class="fa fa-question-circle title-help-icon" title="More about this in Help" onclick="open_help('settings_notifications')"></i></span></div>
+
+    <? render_select_field("Boot Problems", "notify_boot_problems", $cfg_pt['notify_boot_problems'] ?? 'no'); ?>
+
+    <blockquote class="inline_help">
+        <p>When an instance could not be started at boot, e.g. because its Python archive is missing on the boot drive, or some packages could not be installed.</p>
+    </blockquote>
+
+    <? render_select_field("Missing Packages Offline", "notify_missing_wheels", $cfg_pt['notify_missing_wheels'] ?? 'no'); ?>
+
+    <blockquote class="inline_help">
+        <p>When a package could not be installed at boot because its files are not in the local cache, e.g. after it was added while the server had no internet. A package that already failed in the last run with internet (e.g. no ready-made package for this Python version) sends no notification, it was missing before the boot as well.</p>
+    </blockquote>
+
+    <? render_select_field("Script Errors", "notify_script_errors", $cfg_pt['notify_script_errors'] ?? 'no'); ?>
+
+    <blockquote class="inline_help">
+        <p>When one of the scripts of an instance (1_instance_started.sh to 6_instance_stopping.sh) ends with an error (an exit code other than 0) or is stopped because it ran into its time limit.</p>
+    </blockquote>
+
+    <input type="submit" value="Apply"><input type="button" value="Done" onclick="window.location.href='/Settings';">
+</form>
+
+<div class="title"><span class="left"><i class="fa fa-heart title"></i>Credits</span></div>
+
+<div class="panel-info-text">
+    A big thank you to <strong>desertwitch</strong>, who maintained the plugin <strong>Python 3 for UNRAID</strong> for years and made Python on Unraid easy for so many people.
+    <?=plugin_title?> was written from scratch, but that plugin was the inspiration for it.<br><br>
+    Python itself comes from the <a href="https://github.com/astral-sh/python-build-standalone" target="_blank" rel="noopener">python-build-standalone</a> project, which provides ready built Python versions that run on every Linux.
+</div>

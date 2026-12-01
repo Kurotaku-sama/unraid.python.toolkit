@@ -1,0 +1,4 @@
+#!/bin/bash
+# Called by Unraid once the array is stopped (also when a start failed), /mnt/user is gone
+# Runs 5_array_stopped.sh of every running instance and waits for it, each script gets at most 3 minutes
+/usr/bin/php /usr/local/emhttp/plugins/python.toolkit/php/run_on_array_event.php stopped > /dev/null 2>&1

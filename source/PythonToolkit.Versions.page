@@ -1,0 +1,15 @@
+Menu="PythonToolkit:2"
+Title="Python Versions"
+Tag="download"
+Markdown="false"
+---
+<div class="title"><span class="left"><i class="fa fa-download title"></i>Python Versions</span><span class="right"><i class="fa fa-question-circle title-help-icon" title="More about this in Help" onclick="open_help('python_versions')"></i></span></div>
+
+<div class="section-buttons">
+    <input type="button" value="Download Python Version" onclick="open_download_runtime_dialog()">
+    <input type="button" value="Refresh List" title="The list of downloadable Python versions is kept for a week, this fetches it right away" onclick="refresh_available_runtimes(this)">
+</div>
+
+<div id="runtime-job" class="runtime-job" style="display: none;"></div>
+<div id="runtime-list" class="runtime-list"></div>
+<div id="boot-usage" class="boot-usage"></div>

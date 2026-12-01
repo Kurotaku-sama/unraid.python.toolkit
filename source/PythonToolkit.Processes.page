@@ -1,0 +1,17 @@
+Menu="PythonToolkit:4"
+Title="Processes"
+Tag="tasks"
+Markdown="false"
+---
+<div class="title"><span class="left"><i class="fa fa-tasks title"></i>Processes</span><span class="right"><i class="fa fa-question-circle title-help-icon" title="More about this in Help" onclick="open_help('processes')"></i></span></div>
+
+<div class="log-controls">
+    <input type="button" value="Refresh" onclick="run_button_action(this, load_process_list)">
+    <label class="log-follow-option"><input type="checkbox" id="process-follow" <?=($cfg_pt['refresh_processes_automatically'] ?? 'no') === 'yes' ? 'checked' : ''?> onchange="toggle_process_follow()"> Refresh automatically</label>
+</div>
+
+<div id="process-list"></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => load_process_list());
+</script>

@@ -1,0 +1,5 @@
+#!/bin/bash
+# Called by Unraid as soon as the array is told to stop, so also before every shutdown and reboot. Docker, VMs, shares
+# and /mnt/user still exist. Runs 3_array_stopping.sh of every running instance and waits for it, each script gets at
+# most 3 minutes
+/usr/bin/php /usr/local/emhttp/plugins/python.toolkit/php/run_on_array_event.php stopping > /dev/null 2>&1

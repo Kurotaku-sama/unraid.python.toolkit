@@ -1,0 +1,108 @@
+Menu="PythonToolkit:1"
+Title="Python Toolkit"
+Tag="code"
+Markdown="false"
+---
+<?
+$plugin = "python.toolkit";
+$cfg_pt = parse_plugin_cfg($plugin);
+
+$php_path = "/usr/local/emhttp/plugins/$plugin/php";
+require_once "$php_path/helper_basics.php";
+require_once "$php_path/helper_commands.php";
+require_once "$php_path/defaults/helper_settings_page.php";
+
+// Python commands that something else provides (another plugin, /boot/extra), the warning on top names each of them
+$foreign_commands = find_foreign_python_commands();
+?>
+
+<script>
+const plugin = "<?=$plugin?>";
+const plugin_name = "<?=plugin_title?>";
+const plugin_support_url = "";
+const plugin_github_url = "https://github.com/Kurotaku-sama/unraid.python.toolkit";
+const cfg_pt = <?=json_encode($cfg_pt)?>;
+
+// White and azure are the light themes of Unraid
+const is_dark_theme = <?=json_encode(!in_array($display["theme"], ['white', 'azure'], true))?>;
+</script>
+
+<script src="<?=autov("/plugins/$plugin/js/defaults/about.js")?>"></script>
+<script src="<?=autov("/plugins/$plugin/js/defaults/collapsible.js")?>"></script>
+<script src="<?=autov("/plugins/$plugin/js/defaults/helpers.js")?>"></script>
+<script src="<?=autov("/plugins/$plugin/js/defaults/swal.js")?>" type="module"></script>
+<script src="<?=autov("/plugins/$plugin/js/defaults/swal_help.js")?>"></script>
+<script src="<?=autov("/plugins/$plugin/js/basics.js")?>"></script>
+<script src="<?=autov("/plugins/$plugin/js/help_content.js")?>"></script>
+<script src="<?=autov("/plugins/$plugin/js/instance_actions.js")?>"></script>
+<script src="<?=autov("/plugins/$plugin/js/instance_add_dialog.js")?>"></script>
+<script src="<?=autov("/plugins/$plugin/js/instance_list.js")?>"></script>
+<script src="<?=autov("/plugins/$plugin/js/instance_settings.js")?>"></script>
+<script src="<?=autov("/plugins/$plugin/js/job_monitor.js")?>"></script>
+<script src="<?=autov("/plugins/$plugin/js/log_viewer.js")?>"></script>
+<script src="<?=autov("/plugins/$plugin/js/package_editing.js")?>"></script>
+<script src="<?=autov("/plugins/$plugin/js/package_list.js")?>"></script>
+<script src="<?=autov("/plugins/$plugin/js/package_sorting.js")?>"></script>
+<script src="<?=autov("/plugins/$plugin/js/process_list.js")?>"></script>
+<script src="<?=autov("/plugins/$plugin/js/runtime_list.js")?>"></script>
+<script src="<?=autov("/plugins/$plugin/js/script_editor.js")?>"></script>
+<script src="<?=autov("/plugins/$plugin/js/settings_page.js")?>"></script>
+<script src="<?=autov("/plugins/$plugin/vendor/codemirror/js/codemirror.min.js")?>"></script>
+<script src="<?=autov("/plugins/$plugin/vendor/codemirror/js/shell.min.js")?>"></script>
+<script src="<?=autov("/plugins/$plugin/vendor/sortable/Sortable.min.js")?>"></script>
+
+<link type="text/css" rel="stylesheet" href="<?=autov("/plugins/$plugin/styles/defaults/unraid_overrides.css")?>">
+<link type="text/css" rel="stylesheet" href="<?=autov("/plugins/$plugin/styles/defaults/about.css")?>">
+<link type="text/css" rel="stylesheet" href="<?=autov("/plugins/$plugin/styles/defaults/collapsible.css")?>">
+<link type="text/css" rel="stylesheet" href="<?=autov("/plugins/$plugin/styles/instance_list.css")?>">
+<link type="text/css" rel="stylesheet" href="<?=autov("/plugins/$plugin/styles/log_viewer.css")?>">
+<link type="text/css" rel="stylesheet" href="<?=autov("/plugins/$plugin/styles/page_settings.css")?>">
+<link type="text/css" rel="stylesheet" href="<?=autov("/plugins/$plugin/styles/process_list.css")?>">
+<link type="text/css" rel="stylesheet" href="<?=autov("/plugins/$plugin/styles/defaults/swal.css")?>">
+<link type="text/css" rel="stylesheet" href="<?=autov("/plugins/$plugin/styles/defaults/swal_help.css")?>">
+<link type="text/css" rel="stylesheet" href="<?=autov("/plugins/$plugin/vendor/codemirror/css/codemirror.min.css")?>">
+<link type="text/css" rel="stylesheet" href="<?=autov("/plugins/$plugin/vendor/codemirror/css/dracula.min.css")?>">
+
+<div class="title"><span class="left"><i class="fa fa-code title"></i><?=plugin_title?></span></div>
+
+<? if (!empty($foreign_commands)): ?>
+<div class="plugin-warning">
+    <i class="fa fa-exclamation-triangle"></i>
+    Python is already provided by something else on this server:
+    <?=implode(', ', array_map(fn($command) => htmlspecialchars("{$command['name']} ({$command['path']})"), $foreign_commands))?>.<br>
+    This usually comes from another plugin (e.g. Python 3 for UNRAID) or from packages in /boot/extra.
+    Your instances still work through their own commands, but these general names cannot be used by your default instance.
+    Remove the other source and reboot to let <?=plugin_title?> take them over.
+    More about this in <a href="javascript:void(0)" onclick="open_help('conflicts')">Help &rarr; Python From Other Plugins</a>.
+</div>
+<? endif; ?>
+
+<div class="panel-info-wrapper">
+    <input type="button" value="Help/Manual" onclick="open_help()">
+    <input type="button" value="About <?=plugin_title?>" onclick="about_plugin()" class="about-button">
+</div>
+
+<div class="title"><span class="left"><i class="fa fa-cubes title"></i>Instances</span><span class="right"><i class="fa fa-question-circle title-help-icon" title="More about this in Help" onclick="open_help('instances')"></i></span></div>
+
+<div class="section-buttons">
+    <input type="button" value="Add Instance" id="add-instance-button" onclick="open_add_instance_dialog()">
+</div>
+
+<div id="instance-list" class="instance-list"></div>
+
+<div class="instance-legend">
+    <div class="instance-legend-item"><span class="legend-swatch state-ready"></span>Ready</div>
+    <div class="instance-legend-item"><span class="legend-swatch state-working"></span>Task running (e.g. an update)</div>
+    <div class="instance-legend-item"><span class="legend-swatch state-warning"></span>Ready, with problems (see its details)</div>
+    <div class="instance-legend-item"><span class="legend-swatch state-error"></span>Not working (see its details)</div>
+    <div class="instance-legend-item"><span class="legend-swatch state-disabled"></span>Disabled</div>
+    <i class="fa fa-question-circle field-help-icon" title="Click for more in Help, section &quot;Status Colors&quot;." onclick="open_help('instance_status_colors')"></i>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    load_instance_list();
+    load_runtime_list();
+    poll_jobs();
+});
+</script>

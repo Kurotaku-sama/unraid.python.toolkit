@@ -1,0 +1,147 @@
+/* ========================
+   Processes Tab
+   ======================== */
+
+/* The list is a container, below 760px of its own width every process becomes a card */
+#process-list {
+    container: process-list / inline-size;
+}
+
+/* The whole list is one grid, so every column is as wide as the widest value or title of all groups: header and
+   processes take over its columns (subgrid), group titles span the whole width. The command takes what is left and
+   wraps, every other column is as wide as its values */
+.process-list {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr) max-content max-content max-content max-content max-content;
+    column-gap: 16px;
+    font-size: 13px;
+}
+
+.process-list > * {
+    grid-column: 1 / -1;
+}
+
+.process-row {
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: center;
+    padding: 6px;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.15);
+}
+
+/* Grid items would otherwise refuse to get narrower than their content, e.g. a long command */
+.process-row > div {
+    min-width: 0;
+}
+
+.process-header {
+    font-weight: bold;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--input-border-color);
+}
+
+/* The title of a group uses the columns of the list as well, so its buttons sit in the column of the actions,
+   left aligned with the buttons of the processes below */
+.process-group-title {
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: center;
+    font-weight: bold;
+    padding: 14px 6px 4px;
+}
+
+.process-group-name {
+    grid-column: 1 / -2;
+}
+
+.process-group-buttons {
+    grid-column: -2;
+}
+
+.process-group-count {
+    font-weight: normal;
+    opacity: 0.7;
+    margin-left: 6px;
+}
+
+/* A long command wraps where it has to, preferably at its spaces */
+.process-command-text {
+    font-family: monospace;
+    overflow-wrap: anywhere;
+    margin-right: 6px;
+}
+
+.process-cell-type,
+.process-cell-running,
+.process-cell-memory,
+.process-cell-user {
+    white-space: nowrap;
+}
+
+/* Small buttons side by side, the default buttons of Unraid would make every line twice as high. Stop All and Kill All
+   sit at the right end of the title of their group */
+.process-cell-actions,
+.process-group-buttons {
+    display: flex;
+    gap: 6px;
+}
+
+.process-cell-actions input,
+.process-group-buttons input {
+    margin: 0;
+    padding: 2px 10px;
+    min-width: 0;
+    font-size: 11px;
+    line-height: 1.6;
+    letter-spacing: normal;
+}
+
+/* On a narrow screen every process is a card: the command over the whole width, below it the short values with their
+   name in front, side by side as far as they fit, the buttons at the end of that line */
+@container process-list (max-width: 760px) {
+    .process-list {
+        display: block;
+    }
+
+    .process-header {
+        display: none;
+    }
+
+    .process-group-title {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        padding: 10px 0 6px;
+    }
+
+    .process-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 16px;
+        padding: 8px 10px;
+        margin-bottom: 8px;
+        border: 1px solid var(--input-border-color);
+        border-radius: 4px;
+    }
+
+    .process-cell-command {
+        flex-basis: 100%;
+        margin-bottom: 2px;
+    }
+
+    .process-row [data-label]::before {
+        content: attr(data-label) ": ";
+        font-weight: bold;
+    }
+
+    .process-cell-actions {
+        margin-left: auto;
+    }
+
+    .process-cell-actions:empty {
+        display: none;
+    }
+}
